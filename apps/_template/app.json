@@ -1,0 +1,8 @@
+{
+  "id": "your_app_id",
+  "title": "Your App Title",
+  "description": "What the app does on iDrive 8.",
+  "version": "0.1.0",
+  "vendor": "deanh8",
+  "icon": "icon.png"
+}
