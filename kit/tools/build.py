@@ -481,19 +481,23 @@ def build_start_widget(spec, app_id, icon_src, out, pkg_out=None):
     shutil.copy(icon_src, os.path.join(out, 'resources', icon))
     if pkg_out:
         shutil.rmtree(pkg_out, ignore_errors=True)
-        os.makedirs(os.path.join(pkg_out, 'uiDescriptions', 'ID7'))
+        os.makedirs(os.path.join(pkg_out, 'uiDescriptions', 'ID7')); os.makedirs(os.path.join(pkg_out, 'uiDescriptions', 'ID8'))
         os.makedirs(os.path.join(pkg_out, 'variantGroups', 'Common', 'texts'))
         os.makedirs(os.path.join(pkg_out, 'variantGroups', 'Common', 'images'))
         a = app_json['application']
         pj = {'schemaVersion': app_json['schemaVersion'], 'application': {k: a[k] for k in (
             'uuid', 'type', 'name', 'vendor', 'version', 'defaultLanguage', 'stringBundleUuid', 'resourceBundleUuid', 'entryPoints')}}
         pj['application']['uiDescriptions'] = [{'applicationFilePath': './uiDescriptions/ID7/application.xml',
-                                                'uiDescriptionFilePath': './uiDescriptions/ID7/uiDescription.json', 'hmi': ['ID7']}]
+                                                'uiDescriptionFilePath': './uiDescriptions/ID7/uiDescription.json', 'hmi': ['ID7']},
+                                               {'applicationFilePath': './uiDescriptions/ID8/application.xml',
+                                                'uiDescriptionFilePath': './uiDescriptions/ID8/uiDescription.json', 'hmi': ['ID8']}]
         pj['application']['variantGroups'] = [{'stringsPath': './variantGroups/Common/texts',
-                                               'resourcesPath': './variantGroups/Common/images', 'hmi': ['ID7'], 'brands': ['BMW']}]
+                                               'resourcesPath': './variantGroups/Common/images', 'hmi': ['ID7','ID8'], 'brands': ['BMW']}]
         json.dump(pj, open(os.path.join(pkg_out, 'application.json'), 'w', encoding='utf-8', newline='\n'), indent=2)
         open(os.path.join(pkg_out, 'uiDescriptions', 'ID7', 'application.xml'), 'w', encoding='utf-8', newline='\n').write(xml)
         json.dump(ui, open(os.path.join(pkg_out, 'uiDescriptions', 'ID7', 'uiDescription.json'), 'w', encoding='utf-8', newline='\n'), indent=1)
+        open(os.path.join(pkg_out, 'uiDescriptions', 'ID8', 'application.xml'), 'w', encoding='utf-8', newline='\n').write(xml)
+        json.dump(ui, open(os.path.join(pkg_out, 'uiDescriptions', 'ID8', 'uiDescription.json'), 'w', encoding='utf-8', newline='\n'), indent=1)
         for lang in LANGS:
             json.dump({sid_name: name}, open(os.path.join(pkg_out, 'variantGroups', 'Common', 'texts', lang + '.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False)
         shutil.copy(icon_src, os.path.join(pkg_out, 'variantGroups', 'Common', 'images', icon))
@@ -640,17 +644,21 @@ def build(app_id, language='en'):
         },
     }
     pr = os.path.join(src, 'rhmiData')
-    os.makedirs(os.path.join(pr, 'uiDescriptions', 'ID7'))
+    os.makedirs(os.path.join(pr, 'uiDescriptions', 'ID7')); os.makedirs(os.path.join(pr, 'uiDescriptions', 'ID8'))
     os.makedirs(os.path.join(pr, 'variantGroups', 'Common', 'texts'))
     os.makedirs(os.path.join(pr, 'variantGroups', 'Common', 'images'))
     pj = json.loads(json.dumps(app_json))
     pj['application']['uiDescriptions'] = [{'applicationFilePath': './uiDescriptions/ID7/application.xml',
-                                            'uiDescriptionFilePath': './uiDescriptions/ID7/uiDescription.json', 'hmi': ['ID7']}]
+                                            'uiDescriptionFilePath': './uiDescriptions/ID7/uiDescription.json', 'hmi': ['ID7']},
+                                           {'applicationFilePath': './uiDescriptions/ID8/application.xml',
+                                            'uiDescriptionFilePath': './uiDescriptions/ID8/uiDescription.json', 'hmi': ['ID8']}]
     pj['application']['variantGroups'] = [{'stringsPath': './variantGroups/Common/texts',
-                                           'resourcesPath': './variantGroups/Common/images', 'hmi': ['ID7'], 'brands': ['BMW']}]
+                                           'resourcesPath': './variantGroups/Common/images', 'hmi': ['ID7','ID8'], 'brands': ['BMW']}]
     json.dump(pj, open(os.path.join(pr, 'application.json'), 'w', encoding='utf-8', newline='\n'), indent=2)
     open(os.path.join(pr, 'uiDescriptions', 'ID7', 'application.xml'), 'w', encoding='utf-8', newline='\n').write(xml)
     json.dump(uidesc, open(os.path.join(pr, 'uiDescriptions', 'ID7', 'uiDescription.json'), 'w', encoding='utf-8', newline='\n'), indent=1)
+    open(os.path.join(pr, 'uiDescriptions', 'ID8', 'application.xml'), 'w', encoding='utf-8', newline='\n').write(xml)
+    json.dump(uidesc, open(os.path.join(pr, 'uiDescriptions', 'ID8', 'uiDescription.json'), 'w', encoding='utf-8', newline='\n'), indent=1)
     for lang in LANGS:
         json.dump(strings, open(os.path.join(pr, 'variantGroups', 'Common', 'texts', lang + '.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False)
     make_icon(spec, os.path.join(pr, 'variantGroups', 'Common', 'images', icon))

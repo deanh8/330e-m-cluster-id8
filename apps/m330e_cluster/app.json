@@ -2,7 +2,7 @@
   "id": "m330e_cluster",
   "title": "330e M Cluster ID8 test",
   "description": "ID8 TEST BUILD (parked only): M-style cluster for BMW 330e, hybrid battery, temps, range. Fork of wswaileh/330e-m-cluster 0.3.0, untested on ID8.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "vendor": "custom",
   "loggingId": "OAC1",
   "autostart": true,
