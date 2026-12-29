@@ -1,8 +1,8 @@
 {
   "id": "m330e_cluster",
-  "title": "330e M Cluster ID8 test",
-  "description": "ID8 TEST BUILD (parked only): M-style cluster for BMW 330e, hybrid battery, temps, range. Fork of wswaileh/330e-m-cluster 0.3.0, untested on ID8.",
-  "version": "0.3.2",
+  "title": "330e M Cluster ID8",
+  "description": "M-style instrument cluster for the BMW 330e on iDrive 8. Shows speed, hybrid battery charge, electric and total range, coolant/oil temps and gear, with M colors and hybrid power flow. Fork of wswaileh/330e-m-cluster, adapted for ID8.",
+  "version": "0.3.3",
   "vendor": "custom",
   "loggingId": "OAC1",
   "autostart": true,
